@@ -58,6 +58,10 @@ function isActive(url?: string) {
     <title>{title}</title>
     <meta name="description" content={description} />
     {currentPath === "/404.html" ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(currentPath, Astro.site).href} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(currentPath, Astro.site)} />
+    {homeMode && <><link rel="alternate" hreflang="zh-CN" href="https://airdb.link/zh/" /><link rel="alternate" hreflang="en" href="https://airdb.link/cc/" /></>}
     <link rel="icon" href="/favicon.ico" />
   </head>
   <body>
@@ -71,13 +75,13 @@ function isActive(url?: string) {
             <span class="brand-mark">airdb{homeMode && <em>.link</em>}</span>
           </a>
           <nav class="top-nav" aria-label="Global">
-            {(homeMode ? [{name: htmlLang === "zh-CN" ? "链接目录" : "Directory", url: "#directory"}, {name: htmlLang === "zh-CN" ? "版本路由" : "Version routes", url: "#resolver"}, {name: htmlLang === "zh-CN" ? "审计记录" : "Audit log", url: "#audit"}, {name: htmlLang === "zh-CN" ? "文档" : "Docs", url: "/zh/documentation/"}] : globalNav).map((item) => (
+            {(homeMode ? [{name: htmlLang === "zh-CN" ? "链接目录" : "Directory", url: "#directory"}, {name: htmlLang === "zh-CN" ? "链接预览" : "Preview", url: "#resolver"}, {name: htmlLang === "zh-CN" ? "审计记录" : "Audit log", url: "#audit"}, {name: htmlLang === "zh-CN" ? "文档" : "Docs", url: "/zh/documentation/"}] : globalNav).map((item) => (
               <a class:list={[isActive(item.url) && "active"]} href={item.url}>
                 {item.name}
               </a>
             ))}
           </nav>
-          {homeMode ? <a class="console-link" href="#resolver">{htmlLang === "zh-CN" ? "演示" : "Demo"} →</a> : languageOptions.length > 0 && (
+          {homeMode ? <a class="console-link" href={htmlLang === "zh-CN" ? "/cc/" : "/zh/"}>{htmlLang === "zh-CN" ? "English" : "中文"} ↗</a> : languageOptions.length > 0 && (
             <div class="language-switch" aria-label="Language switcher">
               {languageOptions.map((item, index) => (
                 <>
@@ -114,7 +118,7 @@ function isActive(url?: string) {
       </div>
     </main>
 
-    {homeMode ? <footer class="product-footer"><div class="shell"><div><strong>airdb.link</strong><small>© 2026 airdb.link</small></div><nav><a href="#directory">Product</a><a href="/zh/documentation/">Docs</a><a href="https://github.com/airdb" target="_blank">GitHub</a><a href="#resolver">Demo status</a></nav></div></footer> : <footer class="site-footer">
+    {homeMode ? <footer class="product-footer"><div class="shell"><div><strong>airdb.link</strong><small>© 2026 airdb.link</small></div><nav><a href="#directory">{htmlLang === "zh-CN" ? "链接目录" : "Directory"}</a><a href="/zh/documentation/">{htmlLang === "zh-CN" ? "文档" : "Docs (中文)"}</a><a href="https://github.com/airdb" target="_blank">GitHub</a><a href="#resolver">{htmlLang === "zh-CN" ? "链接预览" : "Preview"}</a></nav></div></footer> : <footer class="site-footer">
       <div class="shell footer-shell">
         <div>
           <p class="footer-mark">airdb</p>

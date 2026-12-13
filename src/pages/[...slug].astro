@@ -22,8 +22,8 @@ const sidebarNav = page.lang === "zh" && page.routePath.startsWith("/zh/about") 
 ---
 
 <BaseLayout
-  title={`${isHome ? "可信的软件链接基础设施" : page.title} | airdb.link`}
-  description={isHome ? "为软件、文档与发布版本创建稳定、可验证、可审计的链接。" : page.description}
+  title={`${isHome ? (page.lang === "zh" ? "软件链接与版本路由演示" : "Software links and version routing demo") : page.title} | airdb.link`}
+  description={isHome ? (page.lang === "zh" ? "在浏览器中预览软件别名、版本路由和示例变更记录。" : "Preview software aliases, version routes and example change records in your browser.") : page.description}
   globalNav={menus.global}
   sidebarNav={sidebarNav}
   languageOptions={languageOptions}
