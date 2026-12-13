@@ -1071,3 +1071,10 @@ main.shell {
 .audit-list { overflow-x: auto; }
 .route-map { overflow: hidden; }
 @media (min-width: 901px) and (max-width: 1350px) { .route-map { transform: scale(.8); transform-origin: left center; width: 625px; margin-right: -125px; } }
+
+body:has(.link-home) .link-hero-copy h1 { text-wrap: balance; }
+.link-hero-copy p { text-wrap: pretty; }
+@media (max-width: 480px) {
+  body:has(.link-home) .link-hero { padding: 46px 0 36px; }
+  body:has(.link-home) .link-hero-copy h1 { font-size: clamp(34px, 10vw, 44px); letter-spacing: -.035em; }
+}
